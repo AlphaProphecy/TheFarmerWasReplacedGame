@@ -1,5 +1,5 @@
 from Soil import makeSoil
-from actions import tryWater
+from Actions import tryWater
 
 def plantCarrot(state):
 	makeSoil(state)
