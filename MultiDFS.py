@@ -9,6 +9,9 @@ oppositeDirections = {
 	None: None
 }
 
+attemptLimit = 100
+hardAttemptLimit = 500
+
 def moveNorth(pos):
 	return (pos[0], pos[1] + 1)
 
@@ -80,7 +83,7 @@ def traverseTillNextJunction(node, direction, origin):
 		availableMoves = getAvaiableMoves()
 	return (pathCost, direction, (get_pos_x(), get_pos_y()))
 
-def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=None, origin=None):
+def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=None, origin=None, originalGoal=None):
 	x = get_pos_x()
 	y = get_pos_y()
 	position = (x, y)
@@ -106,9 +109,6 @@ def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=No
 	currentNode = nodes[position]
 
 	while position != goal:
-		#quick_print("At position", position, get_pos_x(), get_pos_y())
-		#quick_print(nodes)
-		#quick_print(position, get_pos_x(), get_pos_y())
 
 		if currentDirection != None:
 			(pathCost, finalDirection, endPosition) = traverseTillNextJunction(currentNode, currentDirection, origin)
@@ -134,16 +134,23 @@ def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=No
 		currentDirection = availableDirections.pop()
 		for direction in availableDirections:
 			def sub_func():
-				dfs_spawn(direction, nodes, solution, solutionNodes, origin)
-			while (spawn_drone(sub_func) == None):
+				dfs_spawn(direction, nodes, solution, solutionNodes, origin, originalGoal)
+			attempts = 0
+			while (spawn_drone(sub_func) == None and attemptLimit < hardAttemptLimit and (originalGoal == goal or attempts < attemptLimit)):
 				treasure = measure()
 				if treasure != goal: # Goal has changed, abort
 					return None
-			#quick_print("Spawned drone for direction", direction)
-		#quick_print("Continuing in direction", currentDirection)
+				attempts += 1
+
 		treasure = measure()
-		if treasure != goal: # Goal has changed, abort
+		if treasure == None:
 			return None
+		elif treasure != goal:
+			solution = []
+			solutionNodes = [createNode(position, None, 0)]
+			nodes = {position: solutionNodes[0]}
+			origin = position
+
 
 
 	harvest()

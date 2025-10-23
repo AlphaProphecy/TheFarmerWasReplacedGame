@@ -1,5 +1,5 @@
-from Soil import makeSoil
-from actions import tryWater
+from Soil import makeSoil, makeGrassland
+from Actions import tryWater
 
 def plantCarrot(state):
 	makeSoil(state)
@@ -13,22 +13,34 @@ def plantTree(state):
 		tryWater(state)
 		return Entities.Tree
 	else:
-		plant(Entities.Bush)
-		return Entities.Bush
+		makeGrassland(state)
+		return Entities.Grass
 
 def tryPlantPumpkin(state):
 	makeSoil(state)
-	if state["currentEntity"] != Entities.Pumpkin:
+	if get_entity_type() != Entities.Pumpkin:
 		plant(Entities.Pumpkin)
 	tryWater(state)
 	return Entities.Pumpkin
 
+def plantPumpkin(state):
+	makeSoil(state)
+	plant(Entities.Pumpkin)
+	tryWater(state)
+
+def plantWaitPumpkin(state):
+	while can_harvest() != True:
+		tryWater(state)
+		while plant(Entities.Pumpkin) != True:
+			if get_entity_type() != None:
+				break
+	#return
+
 def plantSunflower(state):
 	makeSoil(state)
-	if state["currentEntity"] == Entities.Sunflower:
+	if get_entity_type() == Entities.Sunflower:
 		return Entities.Sunflower
 	plant(Entities.Sunflower)
-	state["sunflowers"][(state["x"], state["y"])] = None
 	tryWater(state)
 	return Entities.Sunflower
 

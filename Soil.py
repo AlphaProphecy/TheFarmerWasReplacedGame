@@ -1,9 +1,10 @@
 def makeSoil(state):
-	if state["currentGroundType"] != Grounds.Soil:
+	if get_ground_type() != Grounds.Soil:
 		till()
-		state["currentGroundType"] = Grounds.Soil
 
 def makeGrassland(state):
-	if state["currentGroundType"] != Grounds.Grassland:
+	if get_ground_type() != Grounds.Grassland:
+		if get_pos_x() % 2 == 0:
+			plant(Entities.Carrot)
+			return
 		till()
-		state["currentGroundType"] = Grounds.Grassland

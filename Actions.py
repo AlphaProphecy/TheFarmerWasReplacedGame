@@ -3,7 +3,7 @@ def tryFertailize(state):
 		return
 
 def tryWater(state):
-	if num_items(Items.Water) < 1:
+	if num_items(Items.Water) < state["waterAmountThreshold"]:
 		return
 	if get_water() < state["waterThreshold"]:
 		use_item(Items.Water)
