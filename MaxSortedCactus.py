@@ -44,10 +44,11 @@ def mainLoop(state):
 			subDrones.append(spawn_drone(runDrone))
 			state["position"] = stepPos(state["position"], East, state["worldSize"])
 		droneLoop(North, state["position"][0], state, False)
-		for drone in subDrones:
-			wait_for(drone)
 
 		state["position"] = moveTo((0, 0), state["position"], state["worldSize"])
+
+		for drone in subDrones:
+			wait_for(drone)
 
 		while state["position"][1] < state["worldSize"] - 1:
 			def runDrone():
@@ -55,10 +56,11 @@ def mainLoop(state):
 			subDrones.append(spawn_drone(runDrone))
 			state["position"] = stepPos(state["position"], North, state["worldSize"])
 		droneLoop(East, state["position"][1], state, True)
+
+		state["position"] = moveTo((0, 0), state["position"], state["worldSize"])
 		for drone in subDrones:
 			wait_for(drone)
 
-		state["position"] = moveTo((0, 0), state["position"], state["worldSize"])
 		harvest()
 
 clear()

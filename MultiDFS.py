@@ -1,4 +1,4 @@
-from GenMaxMaze import generate_max_maze
+from GenMaxMaze import generate_max_maze, generate_new_max_maze
 
 directions = [North, West, South, East]
 oppositeDirections = {
@@ -83,7 +83,7 @@ def traverseTillNextJunction(node, direction, origin):
 		availableMoves = getAvaiableMoves()
 	return (pathCost, direction, (get_pos_x(), get_pos_y()))
 
-def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=None, origin=None, originalGoal=None):
+def dfs_spawn(solutionCount=0, currentDirection=None, nodes=None, solution=None, solutionNodes=None, origin=None, originalGoal=None):
 	x = get_pos_x()
 	y = get_pos_y()
 	position = (x, y)
@@ -134,7 +134,7 @@ def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=No
 		currentDirection = availableDirections.pop()
 		for direction in availableDirections:
 			def sub_func():
-				dfs_spawn(direction, nodes, solution, solutionNodes, origin, originalGoal)
+				dfs_spawn(solutionCount, direction, nodes, solution, solutionNodes, origin, originalGoal)
 			attempts = 0
 			while (spawn_drone(sub_func) == None and attemptLimit < hardAttemptLimit and (originalGoal == goal or attempts < attemptLimit)):
 				treasure = measure()
@@ -151,12 +151,16 @@ def dfs_spawn(currentDirection=None, nodes=None, solution=None, solutionNodes=No
 			nodes = {position: solutionNodes[0]}
 			origin = position
 
-
-
-	harvest()
-	def new():
-		generate_max_maze()
-		dfs_spawn()
+	quick_print("solution count", solutionCount)
+	if solutionCount > 300:
+		harvest()
+		def new():
+			generate_new_max_maze()
+			dfs_spawn()
+	else:
+		def new():
+			generate_max_maze()
+			dfs_spawn(solutionCount + 1)
 
 	while (spawn_drone(new) == None):
 		pass

@@ -8,6 +8,14 @@ oppositeDirections = {
 	None: None
 }
 
+availableMovesPrevDirection = {
+	North: [North, East, West],
+	South: [South, East, West],
+	East: [East, North, South],
+	West: [West, North, South],
+	None: directions
+}
+
 directionAxis = {
 	North: "y",
 	South: "y",
@@ -37,7 +45,7 @@ directionIndex = {
 	West: 0
 }
 
-directionMoves = {
+directionVectors = {
 	North: (0, 1),
 	South: (0, -1),
 	East: (1, 0),

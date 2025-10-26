@@ -20,15 +20,15 @@ state = {
 	"pumpkinState": 0,
 	"foundDeadPumpkin": False,
 }
-tileTime = 800
+tileTime = 650
 
 processMap = {
-	0: plantCarrot,
-	1: plantTree,
+	#0: plantCarrot,
+	0: plantWood,
+	1: plantWood,
 	2: plantSunflower,
-	3: plantTree,
-	4: makeGrassland,
-	5: plantCactus
+	3: plantWood,
+	#3: makeGrassland,
 }
 
 processMod = len(processMap)
@@ -129,17 +129,17 @@ def farm(state):
 			mod = state["state"] % processMod
 			process = processMap[mod]
 			process(state)
-			tryFertilize(state, process)
+			#tryFertilize(state, process)
 
 		if state["y"] + 1 == state["size"]:
 			if state["x"] + 1 == state["size"]:
 				state["firstLoop"] = False
-			minTime = tileTime * state["size"]
-			while(get_tick_count() - vTime < minTime):
-				pass
-			vTime = get_tick_count()
-			move(East)
-			state["x"] = (state["x"] + 1) % state["size"]
+			# minTime = tileTime * state["size"]
+			# while(get_tick_count() - vTime < minTime):
+			# 	pass
+			# vTime = get_tick_count()
+			# move(East)
+			# state["x"] = (state["x"] + 1) % state["size"]
 
 		move(North)
 		state["y"] = (state["y"] + 1) % state["size"]

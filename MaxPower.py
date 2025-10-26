@@ -1,14 +1,26 @@
-clear()
+from Plants import plantSunflower
+
 state = {
-	"worldSize": get_world_size(),
-	"position": (0, 0),
-	"index": 0,
+	"waterThreshold": 0.8,
+	"waterAmountThreshold": 30,
 }
 
-s = get_tick_count()
-c = state["index"]
+clear()
+change_hat(Hats.Wizard_Hat)
 
-c = state["index"]
-c = state["index"]
-c = state["index"]
-quick_print("access", get_tick_count() - s)
+def plantColumn(state):
+	while True:
+		if can_harvest():
+			harvest()
+		plantSunflower(state)
+		move(North)
+
+def spawnDrones(state):
+	while get_pos_x() < get_world_size() - 1:
+		def runDrone():
+			plantColumn(state)
+		spawn_drone(runDrone)
+		move(East)
+	plantColumn(state)
+
+spawnDrones(state)

@@ -1,3 +1,4 @@
+from VectorMovement import directionMoves, getBestDirection
 
 directions = [North, West, South, East]
 oppositeDirections = {
@@ -7,40 +8,6 @@ oppositeDirections = {
 	West: East,
 	None: None
 }
-
-def moveNorth(pos):
-	return (pos[0], pos[1] + 1)
-
-def moveSouth(pos):
-	return (pos[0], pos[1] - 1)
-
-def moveEast(pos):
-	return (pos[0] + 1, pos[1])
-
-def moveWest(pos):
-	return (pos[0] - 1, pos[1])
-
-directionMoves = {
-	North: moveNorth,
-	South: moveSouth,
-	East: moveEast,
-	West: moveWest
-}
-
-def distance(start, end):
-	return abs(start[0] - end[0]) + abs(start[1] - end[1])
-
-def getBestDirection(position, goal, options=directions):
-	bestDirection = None
-	bestDistance = None
-	for direction in options:
-		newPosition = directionMoves[direction](position)
-		newDistance = distance(newPosition, goal)
-		if bestDistance == None or newDistance < bestDistance:
-			bestDistance = newDistance
-			bestDirection = direction
-	return bestDirection
-
 
 def createNode(position, currentDirection, pathCost):
 	neighbours = {}
@@ -58,7 +25,7 @@ def createNode(position, currentDirection, pathCost):
 		"parentDirection": oppositeDirection
 	}
 
-def getAvaiableMoves():
+def getAvailableMoves():
 	moves = []
 	for direction in directions:
 		if can_move(direction):
@@ -68,7 +35,7 @@ def getAvaiableMoves():
 def traverseTillNextJunction(node, direction, origin):
 	pathCost = 1
 	move(direction)
-	availableMoves = getAvaiableMoves()
+	availableMoves = getAvailableMoves()
 	while len(availableMoves) == 2 and origin != (get_pos_x(), get_pos_y()):
 		for dir in availableMoves:
 			if dir != oppositeDirections[direction]:
@@ -76,7 +43,7 @@ def traverseTillNextJunction(node, direction, origin):
 				break
 		move(direction)
 		pathCost += 1
-		availableMoves = getAvaiableMoves()
+		availableMoves = getAvailableMoves()
 	return (pathCost, direction, (get_pos_x(), get_pos_y()))
 
 def dfs_pathfinder():
@@ -93,8 +60,6 @@ def dfs_pathfinder():
 	nodes = {position: solutionNodes[0]}
 
 	while position != goal:
-		#quick_print(nodes)
-		#quick_print(position, get_pos_x(), get_pos_y())
 		currentNode = nodes[position]
 		availableDirections = []
 		for direction in currentNode["neighbours"]:
@@ -118,15 +83,14 @@ def dfs_pathfinder():
 		solution.append(currentDirection)
 
 		(pathCost, finalDirection, endPosition) = traverseTillNextJunction(currentNode, currentDirection, origin)
-		#quick_print(endPosition)
+
 		currentNode["neighbours"][currentDirection] = pathCost
 		if not (endPosition in nodes):
 			nodes[endPosition] = createNode(endPosition, finalDirection, currentNode["pathCost"] + pathCost)
 		solutionNodes.append(nodes[endPosition])
 		position = endPosition
 	harvest()
-	#quick_print("Path found")
-	#quick_print("")
+
 	return solution
 
 
